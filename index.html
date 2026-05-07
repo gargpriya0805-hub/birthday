@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Hearts behind everything */
+#hearts-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* Card */
+.container {
+    margin: 80px auto;
+    background: rgba(255,255,255,0.35);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    color: #6a0572;
+    width: 80%;
+    max-width: 500px;
+}
+
+/* Text */
+h1 { font-size: 48px; }
+p { font-size: 24px; }
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ❤️ Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.9);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body onclick="document.getElementById('music').play()">
+
+<!-- ❤️ Hearts container -->
+<div id="hearts-container"></div>
+
+<!-- 🎶 Music -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- 💌 Card -->
+<div class="container">
+    <h1>🎉 Happy Birthday 💖</h1>
+    <h2><b>💖Vidit💖</b></h2>
+
+    <!-- Ye sirf change hoga -->
+    <div id="content">
+        <p>Someone special has a birthday today… 🌸</p>
+        <button onclick="openNote()">Open 💌</button>
+    </div>
+</div>
+
+<script>
+
+// 💌 Open note + start music
+function openNote() {
+    document.getElementById("content").innerHTML = `
+        <p>
+        Happy Birthday 🎂
+
+Bas itna bolna tha ki tum genuinely bahut acche ho, aur tumhare saath baat karke ya time spend karke hamesha accha lagta hai 😊<br>
+
+I hope iss saal tumhe bahut saari happiness mile, less stress ho aur jo cheeze tum chahte ho wo sab achieve ho jaye ✨<br>
+
+apna dhyan rakho aur aise hi same person bane raho 🌸<br>
+
+Aur haan, aaj ka din ache se enjoy karna 😄<br>
+
+Lots of love 💕<br>
+
+Happy Birthday once again 💫
+        </p>
+    `;
+
+    let music = document.getElementById("music");
+
+music.volume = 1;
+
+music.play().then(() => {
+    console.log("Music started");
+}).catch((err) => {
+    console.log(err);
+    alert("Click anywhere once to enable music 🎶");
+});
+}
+
+// ❤️ Hearts generator (FIXED)
+let heartContainer = document.getElementById("hearts-container");
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 12) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 2) + "s";
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
